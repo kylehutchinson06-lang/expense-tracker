@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Expense Tracker</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+
+    <body>
+        <main class="container">
+
+            <!-- Page heading -->
+            <h1>Expense Tracker</h1>
+            <p>Welcome to the Expense Tracker!</p>
+
+            <!-- Spending dashboard -->
+            <div class="dashboard">
+
+                <div class="summary-card">
+                    <h2>Total Spent</h2>
+                    <p class="total-amount">$<span id="totalSpent">0.00</span></p>
+                </div>
+
+                <div class="summary-card">
+                    <h2>Spending by Category</h2>
+                    <ul id="categorySummary"></ul>
+                </div>
+
+            </div>
+
+            <!-- Expense input form -->
+            <form id="myExpense" class="form">
+
+                <!-- Expense name -->
+                <div class="form-group">
+                    <label for="name">Expense Name:</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+
+                <!-- Expense amount -->
+                <div class="form-group">
+                    <label for="amount">Amount:</label>
+                    <input type="number" id="amount" name="amount"
+                        step="0.01" min="0.01" required>
+                </div>
+
+                <!-- Expense category -->
+                <div class="form-group">
+                    <label for="category">Category:</label>
+                    <select id="category" name="category" required>
+                        <option value="" disabled selected>Select a category</option>
+                        <option value="food">Food</option>
+                        <option value="transportation">Transportation</option>
+                        <option value="entertainment">Entertainment</option>
+                        <option value="utilities">Utilities</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+
+                <!-- Expense date -->
+                <div class="form-group">
+                    <label for="date">Date:</label>
+                    <input type="date" id="date" name="date" required>
+                </div>
+
+                <!-- Form buttons -->
+                <p>
+                    <button type="submit" id="submitButton">Add Expense</button>
+                    <button type="button" id="cancelEditButton" hidden>
+                        Cancel Editing
+                    </button>
+                </p>
+
+            </form>
+
+            <!-- Expense history -->
+            <h2>Your Expenses</h2>
+
+            <!-- Expense filters -->
+            <div class="filters">
+                <label for="categoryFilter">Filter by Category:</label>
+
+                <select id="categoryFilter">
+                    <option value="all">All Categories</option>
+                    <option value="food">Food</option>
+                    <option value="transportation">Transportation</option>
+                    <option value="entertainment">Entertainment</option>
+                    <option value="utilities">Utilities</option>
+                    <option value="other">Other</option>
+                </select>
+                <label for="startDate">Start Date:</label>
+                <input type="date" id="startDate">
+
+                <label for="endDate">End Date:</label>
+                <input type="date" id="endDate">
+
+                <button type="button" id="clearFilters">Clear Filters</button>
+            </div>
+
+            <ul id="expenseList"></ul>
+
+        </main>
+
+        <script src="script.js"></script>
+    </body>
+
+</html>
